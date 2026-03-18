@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>JCOET Student Project Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0c1f3f;--navy2:#152d5a;--navy3:#1e3d73;--gold:#c9a84c;--gold2:#e8c96d;--gold3:#f5e0a0;--white:#fdfcf8;--off:#f4f1ea;--muted:#6b7280;--border:rgba(201,168,76,0.2);--red:#dc2626;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{background:var(--white);color:var(--navy);font-family:'DM Sans',sans-serif;min-height:100vh;}
+
+/* TOP BAR */
+.topbar{background:var(--navy);color:rgba(255,255,255,0.6);font-size:0.75rem;padding:0.4rem 5%;display:flex;justify-content:space-between;align-items:center;letter-spacing:0.04em;}
+.topbar span{color:var(--gold);}
+
+/* HEADER */
+.site-header{background:var(--navy2);padding:0 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:100;box-shadow:0 4px 20px rgba(0,0,0,0.3);}
+.brand{display:flex;align-items:center;gap:1rem;padding:0.9rem 0;cursor:pointer;}
+.brand-seal{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;box-shadow:0 0 0 3px rgba(201,168,76,0.25);}
+.brand-text .college{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:700;color:#fff;letter-spacing:0.02em;}
+.brand-text .dept{font-size:0.7rem;color:var(--gold3);letter-spacing:0.06em;text-transform:uppercase;}
+.site-nav{display:flex;align-items:center;gap:0.1rem;}
+.nav-link{color:rgba(255,255,255,0.7);background:none;border:none;cursor:pointer;padding:0.6rem 0.9rem;font-size:0.85rem;font-weight:500;font-family:'DM Sans',sans-serif;letter-spacing:0.02em;transition:all 0.2s;border-bottom:2px solid transparent;}
+.nav-link:hover,.nav-link.active{color:#fff;border-bottom-color:var(--gold);}
+.nav-submit{background:var(--gold);color:var(--navy);font-weight:700;padding:0.48rem 1.1rem;border-radius:5px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:0.85rem;margin-left:0.4rem;transition:background 0.2s;}
+.nav-submit:hover{background:var(--gold2);}
+
+/* PAGES */
+.page{display:none;}
+.page.active{display:block;}
+
+/* PAGE HERO */
+.page-hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy3) 100%);padding:3.5rem 5%;text-align:center;position:relative;overflow:hidden;}
+.page-hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23c9a84c' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");}
+.page-hero-inner{position:relative;z-index:1;max-width:700px;margin:0 auto;}
+.page-hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:700;color:white;margin-bottom:0.6rem;}
+.gold-line{width:55px;height:3px;background:var(--gold);margin:1rem auto;}
+.page-hero p{color:rgba(255,255,255,0.7);font-size:0.95rem;line-height:1.7;}
+
+/* HOME HERO */
+.home-hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy3) 60%,#1a4a8a 100%);padding:5rem 5%;position:relative;overflow:hidden;}
+.home-hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23c9a84c' fill-opacity='0.04'%3E%3Cpath d='M40 0L50 30H80L57 48L67 78L40 60L13 78L23 48L0 30H30Z'/%3E%3C/g%3E%3C/svg%3E");}
+.home-hero-inner{position:relative;z-index:1;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.hero-left h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:700;color:white;line-height:1.1;margin-bottom:0.9rem;}
+.hero-left h1 em{font-style:normal;color:var(--gold);}
+.hero-divider{width:65px;height:3px;background:var(--gold);margin:1.2rem 0;}
+.hero-left p{color:rgba(255,255,255,0.72);font-size:0.97rem;line-height:1.75;max-width:420px;margin-bottom:1.8rem;}
+.hero-btns{display:flex;gap:0.9rem;flex-wrap:wrap;}
+.hero-right{display:grid;grid-template-columns:1fr 1fr;gap:0.9rem;}
+.hero-card{background:rgba(255,255,255,0.07);border:1px solid rgba(201,168,76,0.25);border-radius:10px;padding:1.4rem;backdrop-filter:blur(10px);transition:background 0.2s,transform 0.2s;}
+.hero-card:hover{background:rgba(255,255,255,0.11);transform:translateY(-3px);}
+.hero-card span{font-size:1.8rem;margin-bottom:0.65rem;display:block;}
+.hero-card h4{font-family:'Cormorant Garamond',serif;font-size:1rem;color:white;font-weight:700;margin-bottom:0.25rem;}
+.hero-card p{font-size:0.78rem;color:rgba(255,255,255,0.55);line-height:1.5;}
+
+/* STATS BANNER */
+.stats-banner{background:var(--navy2);padding:1.8rem 5%;}
+.stats-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.15);border-radius:8px;overflow:hidden;}
+.stat-box{background:var(--navy2);padding:1.4rem 1rem;text-align:center;}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--gold);display:block;}
+.stat-l{font-size:0.75rem;color:rgba(255,255,255,0.5);margin-top:0.2rem;text-transform:uppercase;letter-spacing:0.06em;}
+
+/* ABOUT */
+.about-section{max-width:1200px;margin:4rem auto;padding:0 1.5rem;}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;}
+.about-img{background:linear-gradient(135deg,var(--navy),var(--navy3));border-radius:10px;height:300px;display:flex;align-items:center;justify-content:center;font-size:7rem;color:rgba(201,168,76,0.2);border:2px solid var(--border);}
+.about-text h2{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--navy);margin-bottom:0.4rem;}
+.gold-underline{width:50px;height:3px;background:var(--gold);margin:0.8rem 0 1.2rem;}
+.about-text p{color:var(--muted);line-height:1.8;font-size:0.9rem;margin-bottom:0.9rem;}
+.about-list{list-style:none;}
+.about-list li{padding:0.45rem 0;color:var(--muted);font-size:0.87rem;border-bottom:1px solid var(--off);display:flex;align-items:center;gap:0.5rem;}
+.about-list li::before{content:'✦';color:var(--gold);font-size:0.65rem;}
+
+/* RECENT */
+.recent-section{background:var(--off);padding:3.5rem 5%;}
+.recent-inner{max-width:1200px;margin:0 auto;}
+.section-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:1.8rem;flex-wrap:wrap;gap:0.9rem;}
+.section-header h2{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:var(--navy);}
+
+/* TEAM */
+.team-section{max-width:1200px;margin:4rem auto;padding:0 1.5rem 2rem;}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:1.1rem;margin-top:2rem;}
+.team-card{background:white;border:1px solid var(--border);border-radius:8px;padding:1.6rem 1.1rem;text-align:center;transition:transform 0.25s,box-shadow 0.25s,border-color 0.25s;}
+.team-card:hover{transform:translateY(-5px);box-shadow:0 15px 40px rgba(12,31,63,0.1);border-color:var(--gold);}
+.team-av{width:62px;height:62px;border-radius:50%;margin:0 auto 0.9rem;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:white;}
+.team-card h4{font-family:'Cormorant Garamond',serif;font-size:0.97rem;font-weight:700;color:var(--navy);margin-bottom:0.2rem;}
+.team-role{font-size:0.73rem;color:var(--gold);font-weight:600;text-transform:uppercase;letter-spacing:0.05em;}
+
+/* PROJECTS PAGE */
+.projects-section{max-width:1400px;margin:0 auto;padding:2.5rem 1.5rem 4rem;}
+.filter-bar{background:white;border:1px solid var(--border);border-radius:8px;padding:1.1rem 1.4rem;margin-bottom:1.8rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.9rem;box-shadow:0 2px 10px rgba(12,31,63,0.05);}
+.filter-bar-left h3{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:0.2rem;}
+.filter-bar-left p{font-size:0.78rem;color:var(--muted);}
+.filter-right{display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;}
+.search-wrap{display:flex;align-items:center;background:var(--off);border:1.5px solid var(--border);border-radius:6px;padding:0.45rem 0.85rem;gap:0.35rem;}
+.search-wrap input{background:transparent;border:none;color:var(--navy);font-size:0.83rem;font-family:'DM Sans',sans-serif;outline:none;width:170px;}
+.pills{display:flex;gap:0.3rem;flex-wrap:wrap;}
+.pill{background:var(--off);border:1.5px solid var(--border);color:var(--muted);padding:0.35rem 0.9rem;border-radius:4px;font-size:0.78rem;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif;}
+.pill:hover,.pill.on{background:var(--navy);color:white;border-color:var(--navy);}
+
+/* LEADERBOARD PAGE */
+.lb-section{max-width:900px;margin:3rem auto;padding:0 1.5rem 4rem;}
+.lb-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2.5rem;}
+.lb-meta-card{background:white;border:1px solid var(--border);border-radius:8px;padding:1.2rem;text-align:center;border-top:3px solid var(--gold);}
+.lb-meta-n{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:700;color:var(--navy);}
+.lb-meta-l{font-size:0.76rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;margin-top:0.2rem;}
+.lb-divider{display:flex;align-items:center;gap:1rem;margin:1.8rem 0 1.2rem;}
+.lb-divider h3{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:700;color:var(--navy);white-space:nowrap;}
+.lb-divider-line{flex:1;height:1px;background:var(--border);}
+.podium{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:1rem;margin-bottom:2.5rem;align-items:end;}
+.pod-card{background:white;border:1px solid var(--border);border-radius:8px;padding:1.4rem;text-align:center;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;}
+.pod-card:hover{transform:translateY(-4px);box-shadow:0 15px 40px rgba(12,31,63,0.1);}
+.pod-card.first{border-top:4px solid var(--gold);background:linear-gradient(to bottom,rgba(201,168,76,0.05),white);}
+.pod-card.second{border-top:4px solid #94a3b8;}
+.pod-card.third{border-top:4px solid #b45309;}
+.pod-medal{font-size:2.3rem;margin-bottom:0.5rem;display:block;}
+.pod-title{font-family:'Cormorant Garamond',serif;font-size:0.97rem;font-weight:700;color:var(--navy);margin-bottom:0.2rem;}
+.pod-student{font-size:0.76rem;color:var(--muted);margin-bottom:0.45rem;}
+.pod-likes{font-size:0.85rem;font-weight:700;color:var(--red);}
+.lb-table{border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+.lb-head{background:var(--navy);color:white;display:grid;grid-template-columns:65px 1fr auto;padding:0.85rem 1.3rem;font-size:0.76rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;}
+.lb-row{display:grid;grid-template-columns:65px 1fr auto;padding:1rem 1.3rem;border-bottom:1px solid var(--off);align-items:center;cursor:pointer;transition:background 0.2s;}
+.lb-row:last-child{border-bottom:none;}
+.lb-row:hover{background:rgba(201,168,76,0.05);}
+.lb-row.top3{background:rgba(201,168,76,0.04);border-left:3px solid var(--gold);}
+.lb-rank{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--navy2);}
+.lb-rank.g{color:#f59e0b;}.lb-rank.s{color:#94a3b8;}.lb-rank.b{color:#b45309;}
+.lb-info h4{font-family:'Cormorant Garamond',serif;font-size:0.97rem;font-weight:700;color:var(--navy);margin-bottom:0.12rem;}
+.lb-info p{font-size:0.76rem;color:var(--muted);}
+.lb-likes{font-weight:700;color:var(--red);font-size:0.88rem;}
+
+/* SUBMIT PAGE */
+.submit-wrapper{display:grid;grid-template-columns:1fr 310px;gap:2rem;max-width:1100px;margin:3rem auto;padding:0 1.5rem 4rem;align-items:start;}
+.form-card{background:white;border:1px solid var(--border);border-radius:10px;padding:2.5rem;box-shadow:0 4px 30px rgba(12,31,63,0.07);}
+.form-card h2{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:700;color:var(--navy);margin-bottom:0.35rem;}
+.form-sub{color:var(--muted);font-size:0.86rem;margin-bottom:1.8rem;padding-bottom:1.4rem;border-bottom:2px solid var(--off);}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;}
+.fg{display:flex;flex-direction:column;gap:0.38rem;}
+.fg.full{grid-column:1/-1;}
+.fg label{font-size:0.75rem;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:0.06em;}
+.fg label .req{color:var(--red);}
+.fg input,.fg textarea,.fg select{background:var(--off);border:1.5px solid var(--border);border-radius:6px;padding:0.72rem 0.95rem;font-size:0.88rem;color:var(--navy);font-family:'DM Sans',sans-serif;outline:none;transition:border-color 0.2s,background 0.2s;width:100%;}
+.fg input:focus,.fg textarea:focus{border-color:var(--gold);background:white;}
+.fg input::placeholder,.fg textarea::placeholder{color:rgba(107,114,128,0.45);}
+.fg select option{background:white;}
+textarea{resize:vertical;min-height:105px;}
+.char-count{font-size:0.72rem;color:var(--muted);text-align:right;margin-top:0.2rem;}
+.tips-box{background:rgba(201,168,76,0.06);border:1px solid var(--border);border-radius:7px;padding:1.2rem;margin-top:1.3rem;border-left:3px solid var(--gold);}
+.tips-box h4{font-family:'Cormorant Garamond',serif;font-size:0.95rem;font-weight:700;color:var(--navy);margin-bottom:0.65rem;}
+.tips-box ul{list-style:none;}
+.tips-box li{font-size:0.8rem;color:var(--muted);padding:0.27rem 0;display:flex;align-items:flex-start;gap:0.45rem;line-height:1.5;}
+.tips-box li::before{content:'✦';color:var(--gold);font-size:0.62rem;margin-top:0.2rem;flex-shrink:0;}
+.sidebar-card{background:white;border:1px solid var(--border);border-radius:10px;padding:1.4rem;box-shadow:0 2px 15px rgba(12,31,63,0.06);position:sticky;top:90px;}
+.sidebar-card h4{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:0.9rem;padding-bottom:0.7rem;border-bottom:2px solid var(--off);}
+.sb-stat{display:flex;justify-content:space-between;align-items:center;padding:0.55rem 0;border-bottom:1px solid var(--off);font-size:0.83rem;}
+.sb-stat:last-child{border-bottom:none;}
+.sb-stat .label{color:var(--muted);}
+.sb-stat .val{font-weight:700;color:var(--navy);}
+.success-banner{display:none;background:white;border:1px solid var(--border);border-radius:10px;padding:2.5rem;text-align:center;border-top:4px solid #16a34a;}
+.success-banner.show{display:block;}
+.success-icon{font-size:3.5rem;margin-bottom:0.9rem;}
+.success-banner h3{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:700;color:var(--navy);margin-bottom:0.45rem;}
+.success-banner p{color:var(--muted);font-size:0.88rem;margin-bottom:1.4rem;line-height:1.7;}
+.success-links{display:flex;justify-content:center;gap:0.9rem;flex-wrap:wrap;}
+
+/* CARDS */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(295px,1fr));gap:1.2rem;}
+.project-card{background:white;border:1px solid var(--border);border-radius:8px;overflow:hidden;transition:transform 0.25s,box-shadow 0.25s,border-color 0.25s;cursor:pointer;}
+.project-card:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(12,31,63,0.12);border-color:var(--gold);}
+.card-thumb{height:172px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--navy2),var(--navy3));}
+.card-thumb img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s;}
+.project-card:hover .card-thumb img{transform:scale(1.06);}
+.card-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:3rem;color:rgba(201,168,76,0.22);}
+.cat-badge{position:absolute;top:0.65rem;left:0.65rem;background:var(--gold);color:var(--navy);font-size:0.66rem;font-weight:700;padding:2px 8px;border-radius:3px;text-transform:uppercase;letter-spacing:0.05em;}
+.card-body{padding:1.1rem 1.2rem 0.85rem;}
+.card-body h3{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:var(--navy);margin-bottom:0.45rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.card-tags{display:flex;flex-wrap:wrap;gap:0.28rem;margin-bottom:0.55rem;}
+.tag{background:rgba(12,31,63,0.07);color:var(--navy2);padding:2px 8px;border-radius:3px;font-size:0.69rem;font-weight:600;border:1px solid rgba(12,31,63,0.1);}
+.card-desc{font-size:0.81rem;color:var(--muted);line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:0.85rem;}
+.card-footer{border-top:1px solid var(--off);padding:0.65rem 1.2rem;display:flex;justify-content:space-between;align-items:center;background:var(--off);}
+.card-author{display:flex;align-items:center;gap:0.4rem;font-size:0.76rem;color:var(--muted);}
+.av{width:24px;height:24px;border-radius:50%;background:var(--navy2);display:flex;align-items:center;justify-content:center;font-size:0.6rem;font-weight:700;color:white;flex-shrink:0;}
+.card-actions{display:flex;align-items:center;gap:0.4rem;}
+.vbadge{font-size:0.7rem;color:var(--muted);}
+.like-btn{display:flex;align-items:center;gap:0.25rem;background:white;border:1px solid #fca5a5;color:#6b7280;padding:0.26rem 0.6rem;border-radius:4px;font-size:0.73rem;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif;}
+.like-btn:hover,.like-btn.liked{background:#fee2e2;border-color:#f87171;color:#dc2626;}
+.view-btn{background:var(--navy);color:white;padding:0.26rem 0.7rem;border-radius:4px;font-size:0.73rem;font-weight:600;cursor:pointer;transition:background 0.2s;font-family:'DM Sans',sans-serif;border:none;}
+.view-btn:hover{background:var(--navy3);}
+
+/* SKELETON */
+.sk{background:white;border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+.skt{height:172px;background:linear-gradient(90deg,#f3f0e8 25%,#faf8f2 50%,#f3f0e8 75%);background-size:200% 100%;animation:sh 1.4s infinite;}
+.skb{padding:1.1rem;}
+.skl{height:12px;border-radius:4px;background:linear-gradient(90deg,#f3f0e8 25%,#faf8f2 50%,#f3f0e8 75%);background-size:200% 100%;animation:sh 1.4s infinite;margin-bottom:0.6rem;}
+.skl.s{width:55%;}.skl.xs{width:38%;}
+@keyframes sh{0%{background-position:200% 0;}100%{background-position:-200% 0;}}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;z-index:500;background:rgba(12,31,63,0.85);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity 0.3s;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal-box{background:white;border-radius:10px;max-width:600px;width:100%;max-height:88vh;overflow-y:auto;position:relative;transform:scale(0.95) translateY(15px);transition:transform 0.3s cubic-bezier(.34,1.56,.64,1);border-top:4px solid var(--gold);}
+.modal-overlay.open .modal-box{transform:scale(1) translateY(0);}
+.modal-close{position:absolute;top:0.9rem;right:0.9rem;z-index:10;width:32px;height:32px;border-radius:50%;background:var(--off);border:1px solid var(--border);color:var(--navy);cursor:pointer;font-size:0.95rem;display:flex;align-items:center;justify-content:center;transition:background 0.2s;}
+.modal-close:hover{background:#fee2e2;}
+.modal-img{width:100%;height:195px;object-fit:cover;}
+.modal-img-ph{height:195px;background:linear-gradient(135deg,var(--navy2),var(--navy3));display:flex;align-items:center;justify-content:center;font-size:4rem;color:rgba(201,168,76,0.25);}
+.modal-body{padding:1.8rem;}
+.modal-title{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:700;color:var(--navy);margin-bottom:0.7rem;}
+.modal-tags{display:flex;flex-wrap:wrap;gap:0.35rem;margin-bottom:1rem;}
+.modal-desc{color:var(--muted);line-height:1.8;font-size:0.9rem;margin-bottom:1.3rem;}
+.modal-meta{display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;margin-bottom:1.3rem;}
+.meta-box{background:var(--off);border:1px solid var(--border);border-radius:7px;padding:0.65rem 0.9rem;}
+.meta-lbl{font-size:0.68rem;text-transform:uppercase;letter-spacing:0.07em;color:var(--muted);font-weight:700;margin-bottom:0.12rem;}
+.meta-val{font-size:0.86rem;font-weight:600;color:var(--navy);}
+.cmts-section{border-top:2px solid var(--off);padding-top:1.2rem;}
+.cmts-title{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:0.85rem;}
+.cmt-row{display:flex;gap:0.4rem;margin-bottom:0.85rem;flex-wrap:wrap;}
+.cmt-inp{flex:1;min-width:80px;background:var(--off);border:1.5px solid var(--border);border-radius:6px;padding:0.58rem 0.85rem;font-size:0.83rem;color:var(--navy);font-family:'DM Sans',sans-serif;outline:none;transition:border-color 0.2s;}
+.cmt-inp:focus{border-color:var(--gold);}
+.cmt-send{background:var(--navy);color:white;border:none;padding:0.58rem 1rem;border-radius:6px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap;transition:background 0.2s;}
+.cmt-send:hover{background:var(--navy3);}
+.cmt-item{background:var(--off);border-radius:7px;padding:0.7rem 0.85rem;margin-bottom:0.45rem;border-left:3px solid var(--gold);}
+.cmt-name{font-size:0.73rem;font-weight:700;color:var(--navy);margin-bottom:0.18rem;}
+.cmt-txt{font-size:0.83rem;color:var(--muted);line-height:1.5;}
+.cmt-time{font-size:0.68rem;color:rgba(107,114,128,0.5);margin-top:0.15rem;}
+.no-cmts{color:var(--muted);font-size:0.81rem;text-align:center;padding:0.8rem;}
+
+/* ADMIN */
+.admin-btn-fixed{position:fixed;bottom:2rem;left:2rem;z-index:300;background:var(--navy);border:2px solid var(--gold);color:var(--gold);width:42px;height:42px;border-radius:8px;cursor:pointer;font-size:1.05rem;display:flex;align-items:center;justify-content:center;transition:all 0.2s;box-shadow:0 4px 15px rgba(0,0,0,0.2);}
+.admin-btn-fixed:hover{background:var(--gold);color:var(--navy);}
+.admin-login{padding:2.5rem;text-align:center;}
+.admin-login h2{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--navy);margin-bottom:0.4rem;}
+.admin-login p{color:var(--muted);margin-bottom:1.6rem;font-size:0.86rem;}
+.admin-pass-row{display:flex;gap:0.4rem;max-width:320px;margin:0 auto;}
+.admin-pass-row input{flex:1;background:var(--off);border:1.5px solid var(--border);border-radius:6px;padding:0.72rem 0.9rem;font-size:0.88rem;color:var(--navy);font-family:'DM Sans',sans-serif;outline:none;}
+.admin-pass-row button{background:var(--navy);color:white;border:none;padding:0.72rem 1.2rem;border-radius:6px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.admin-err{color:var(--red);font-size:0.78rem;margin-top:0.6rem;}
+.admin-inner{padding:1.5rem;}
+.admin-inner h2{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:var(--navy);margin-bottom:1.2rem;border-bottom:2px solid var(--off);padding-bottom:0.75rem;}
+.admin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0.85rem;margin-bottom:1.3rem;}
+.admin-stat{background:var(--off);border:1px solid var(--border);border-radius:7px;padding:0.85rem;text-align:center;border-left:3px solid var(--gold);}
+.admin-stat-n{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:700;color:var(--navy);}
+.admin-stat-l{font-size:0.71rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;}
+.admin-item{background:var(--off);border:1px solid var(--border);border-radius:7px;padding:0.8rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:0.85rem;margin-bottom:0.55rem;}
+.admin-item h4{font-size:0.86rem;font-weight:700;color:var(--navy);margin-bottom:0.12rem;}
+.admin-item p{font-size:0.73rem;color:var(--muted);}
+.del-btn{background:white;border:1.5px solid #fca5a5;color:#dc2626;padding:0.35rem 0.8rem;border-radius:5px;font-size:0.76rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap;transition:all 0.2s;}
+.del-btn:hover{background:#fee2e2;}
+
+/* FOOTER */
+.site-footer{background:rgba(12,31,63,0.97);border-top:3px solid var(--gold);padding:3rem 5% 1.5rem;}
+.footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:2.5rem;padding-bottom:2.2rem;border-bottom:1px solid rgba(201,168,76,0.12);}
+.footer-brand .brand-text .college{color:white;}
+.footer-brand p{color:rgba(255,255,255,0.45);font-size:0.83rem;line-height:1.65;max-width:300px;margin-top:0.6rem;}
+.footer-col h5{color:var(--gold);font-size:0.76rem;text-transform:uppercase;letter-spacing:0.09em;font-weight:700;margin-bottom:0.85rem;}
+.footer-col a{display:block;color:rgba(255,255,255,0.5);font-size:0.83rem;margin-bottom:0.45rem;cursor:pointer;transition:color 0.2s;background:none;border:none;font-family:'DM Sans',sans-serif;text-align:left;padding:0;}
+.footer-col a:hover{color:var(--gold);}
+.footer-bottom{max-width:1200px;margin:0 auto;padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.8rem;font-size:0.77rem;}
+.footer-copy{color:rgba(255,255,255,0.4);}
+.footer-credit{color:var(--gold);font-weight:600;}
+
+/* BTNS */
+.btn-p{background:var(--gold);color:var(--navy);padding:0.75rem 1.8rem;border-radius:5px;font-weight:700;font-size:0.92rem;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background 0.2s,transform 0.2s;display:inline-block;}
+.btn-p:hover{background:var(--gold2);transform:translateY(-1px);}
+.btn-o{background:transparent;color:white;padding:0.75rem 1.8rem;border-radius:5px;font-weight:600;font-size:0.92rem;border:2px solid rgba(201,168,76,0.6);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;display:inline-block;}
+.btn-o:hover{background:rgba(201,168,76,0.1);border-color:var(--gold);}
+.btn-navy{background:var(--navy);color:white;padding:0.65rem 1.4rem;border-radius:5px;font-weight:600;font-size:0.88rem;border:2px solid var(--navy);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;display:inline-block;}
+.btn-navy:hover{background:var(--navy3);}
+.btn-outline-navy{background:transparent;color:var(--navy);padding:0.65rem 1.4rem;border-radius:5px;font-weight:600;font-size:0.88rem;border:2px solid var(--navy);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;display:inline-block;}
+.btn-outline-navy:hover{background:var(--navy);color:white;}
+
+/* CONFETTI */
+.cf{position:fixed;top:-10px;border-radius:2px;animation:cfall linear forwards;pointer-events:none;z-index:9999;}
+@keyframes cfall{0%{transform:translateY(-10px) rotate(0deg);}100%{transform:translateY(110vh) rotate(720deg);}}
+
+/* TOAST */
+.toast{position:fixed;bottom:1.8rem;right:1.8rem;background:var(--navy);color:white;padding:0.9rem 1.3rem;border-radius:8px;font-weight:600;z-index:999;border-left:4px solid var(--gold);box-shadow:0 8px 30px rgba(0,0,0,0.3);transform:translateY(120px);opacity:0;transition:all 0.4s cubic-bezier(.34,1.56,.64,1);font-size:0.87rem;font-family:'DM Sans',sans-serif;}
+.toast.show{transform:translateY(0);opacity:1;}
+
+/* EMPTY */
+.empty-state{grid-column:1/-1;text-align:center;padding:4rem 2rem;color:var(--muted);}
+.empty-state p:first-child{font-size:3rem;opacity:0.25;margin-bottom:0.8rem;}
+.empty-state h3{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--navy);margin-bottom:0.4rem;}
+
+@media(max-width:768px){
+  .home-hero-inner{grid-template-columns:1fr;}.hero-right{display:none;}
+  .about-grid{grid-template-columns:1fr;}.about-img{height:200px;}
+  .submit-wrapper{grid-template-columns:1fr;}.sidebar-card{position:static;}
+  .form-grid{grid-template-columns:1fr;}.fg.full{grid-column:1;}
+  .footer-grid{grid-template-columns:1fr;}
+  .stats-inner{grid-template-columns:1fr 1fr;}
+  .modal-meta{grid-template-columns:1fr;}
+  .admin-stats{grid-template-columns:1fr 1fr;}
+  .podium{grid-template-columns:1fr;}.lb-meta{grid-template-columns:1fr 1fr;}
+  .nh{display:none;}
+  .filter-right{gap:0.5rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+<button class="admin-btn-fixed" onclick="openAdmin()" title="Admin Panel">⚙</button>
+
+<!-- Project Modal -->
+<div class="modal-overlay" id="pmo" onclick="closePmo(event)">
+  <div class="modal-box"><button class="modal-close" onclick="closePmoDirect()">✕</button><div id="pmc"></div></div>
+</div>
+
+<!-- Admin Modal -->
+<div class="modal-overlay" id="amo" onclick="closeAmo(event)">
+  <div class="modal-box" style="max-width:740px"><button class="modal-close" onclick="closeAmoDirect()">✕</button>
+    <div id="amc">
+      <div class="admin-login">
+        <div style="font-size:2.5rem;margin-bottom:.8rem">🔐</div>
+        <h2>Administration Panel</h2>
+        <p>Enter admin password to manage all projects</p>
+        <div class="admin-pass-row"><input type="password" id="ap" placeholder="Password..." onkeydown="if(event.key==='Enter')checkAdmin()"><button onclick="checkAdmin()">Login</button></div>
+        <div class="admin-err" id="ae"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <span>🏛 Jagadamba College of Engineering & Technology, Yavatmal</span>
+  <span>Academic Year 2024–25</span>
+</div>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="brand" onclick="showPage('home')">
+    <div class="brand-seal">🎓</div>
+    <div class="brand-text">
+      <div class="college">JCOET Project Hub</div>
+      <div class="dept">Student Innovation Showcase</div>
+    </div>
+  </div>
+  <nav class="site-nav">
+    <button class="nav-link active" id="nav-home" onclick="showPage('home')">Home</button>
+    <button class="nav-link nh" id="nav-projects" onclick="showPage('projects')">Projects</button>
+    <button class="nav-link nh" id="nav-lb" onclick="showPage('leaderboard')">Leaderboard</button>
+    <button class="nav-submit" onclick="showPage('submit')">+ Submit Project</button>
+  </nav>
+</header>
+
+<!-- ══ PAGE: HOME ══ -->
+<div class="page active" id="page-home">
+  <section class="home-hero">
+    <div class="home-hero-inner">
+      <div class="hero-left">
+        <h1>Student Innovation<br><em>Project Hub</em></h1>
+        <div class="hero-divider"></div>
+        <p>A centralised platform for JCOET students to submit, explore, and celebrate engineering projects and innovations.</p>
+        <div class="hero-btns">
+          <button class="btn-p" onclick="showPage('submit')">Submit Your Project</button>
+          <button class="btn-o" onclick="showPage('projects')">Browse Projects</button>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-card"><span>📐</span><h4>Submit Projects</h4><p>Share your engineering work with the entire college.</p></div>
+        <div class="hero-card"><span>🏆</span><h4>Leaderboard</h4><p>Top projects ranked by likes — reach #1!</p></div>
+        <div class="hero-card"><span>💬</span><h4>Comments</h4><p>Give and receive feedback from peers.</p></div>
+        <div class="hero-card"><span>📊</span><h4>Live Stats</h4><p>Real-time views, likes and project tracking.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-banner">
+    <div class="stats-inner">
+      <div class="stat-box"><span class="stat-n" id="sp">0</span><div class="stat-l">Projects</div></div>
+      <div class="stat-box"><span class="stat-n" id="sl">0</span><div class="stat-l">Total Likes</div></div>
+      <div class="stat-box"><span class="stat-n" id="sv">0</span><div class="stat-l">Total Views</div></div>
+      <div class="stat-box"><span class="stat-n">1</span><div class="stat-l">College</div></div>
+    </div>
+  </div>
+
+  <div class="about-section">
+    <div class="about-grid">
+      <div class="about-img">🏛️</div>
+      <div class="about-text">
+        <h2>About This Platform</h2>
+        <div class="gold-underline"></div>
+        <p>JCOET Project Hub is a student-built, real-time platform developed by <strong>Class 4 — Five Alive</strong> to bring all student projects under one roof.</p>
+        <p>Powered by Firebase Realtime Database, projects submitted by any student are instantly visible to everyone — no page refresh needed.</p>
+        <ul class="about-list">
+          <li>Submit projects in minutes — goes live instantly</li>
+          <li>Like and comment on classmates' work</li>
+          <li>Leaderboard tracks most popular projects</li>
+          <li>View counter shows your project's reach</li>
+          <li>Admin panel for project management</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="recent-section">
+    <div class="recent-inner">
+      <div class="section-header">
+        <h2>Recent Projects</h2>
+        <button class="btn-outline-navy" onclick="showPage('projects')">View All Projects →</button>
+      </div>
+      <div class="projects-grid" id="home-pg">
+        <div class="sk"><div class="skt"></div><div class="skb"><div class="skl"></div><div class="skl s"></div></div></div>
+        <div class="sk"><div class="skt"></div><div class="skb"><div class="skl"></div><div class="skl s"></div></div></div>
+        <div class="sk"><div class="skt"></div><div class="skb"><div class="skl"></div><div class="skl s"></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="team-section">
+    <div class="section-header">
+      <h2>Meet The Team</h2>
+      <span style="color:var(--muted);font-size:0.85rem">Class 4 — Five Alive | JCOET Yavatmal</span>
+    </div>
+    <div class="team-grid">
+      <div class="team-card"><div class="team-av" style="background:linear-gradient(135deg,#0c1f3f,#1e3d73)">TW</div><h4>Tejas Warhade</h4><div class="team-role">Frontend & Design</div></div>
+      <div class="team-card"><div class="team-av" style="background:linear-gradient(135deg,#1e3d73,#2d5fa8)">KP</div><h4>Krushna Pingale</h4><div class="team-role">JS & Firebase</div></div>
+      <div class="team-card"><div class="team-av" style="background:linear-gradient(135deg,#c9a84c,#e8c96d)">PP</div><h4>Parikshit Pardhi</h4><div class="team-role">Form & Cards</div></div>
+      <div class="team-card"><div class="team-av" style="background:linear-gradient(135deg,#152d5a,#c9a84c)">BR</div><h4>Bhawishya Rathod</h4><div class="team-role">GitHub & Deploy</div></div>
+      <div class="team-card"><div class="team-av" style="background:linear-gradient(135deg,#0c1f3f,#c9a84c)">RK</div><h4>Ritesh Kodape</h4><div class="team-role">Project Lead</div></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand" onclick="showPage('home')" style="padding:0">
+          <div class="brand-seal">🎓</div>
+          <div class="brand-text"><div class="college">JCOET Project Hub</div><div class="dept">Student Innovation Showcase</div></div>
+        </div>
+        <p>Real-time student project showcase for Jagadamba College of Engineering & Technology, Yavatmal.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Navigation</h5>
+        <a onclick="showPage('home')">Home</a>
+        <a onclick="showPage('projects')">Browse Projects</a>
+        <a onclick="showPage('leaderboard')">Leaderboard</a>
+        <a onclick="showPage('submit')">Submit Project</a>
+      </div>
+      <div class="footer-col">
+        <h5>Built By</h5>
+        <a>Class 4 – Five Alive</a>
+        <a>Tejas · Krushna · Parikshit</a>
+        <a>Bhawishya · Ritesh</a>
+        <a>JCOET, Yavatmal</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">&copy; 2025 Student Project Hub · JCOET Yavatmal</span>
+      <span class="footer-credit">✦ Class 4 — Five Alive ✦</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ══ PAGE: PROJECTS ══ -->
+<div class="page" id="page-projects">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <h1>Student Projects</h1>
+      <div class="gold-line"></div>
+      <p>Explore all engineering projects by JCOET students. Filter by category or search by name and technology.</p>
+    </div>
+  </div>
+  <div class="projects-section">
+    <div class="filter-bar">
+      <div class="filter-bar-left">
+        <h3>Browse All Projects</h3>
+        <p id="res-count">Loading projects...</p>
+      </div>
+      <div class="filter-right">
+        <div class="search-wrap">
+          <span style="color:var(--muted);font-size:0.9rem">🔍</span>
+          <input type="text" placeholder="Search by name or tech..." oninput="doSearch(this.value)">
+        </div>
+        <div class="pills">
+          <button class="pill on" onclick="doFilter('all',this)">All</button>
+          <button class="pill" onclick="doFilter('web',this)">Web Dev</button>
+          <button class="pill" onclick="doFilter('hardware',this)">Hardware</button>
+          <button class="pill" onclick="doFilter('ai',this)">AI / ML</button>
+          <button class="pill" onclick="doFilter('app',this)">Mobile</button>
+          <button class="pill" onclick="doFilter('other',this)">Other</button>
+        </div>
+      </div>
+    </div>
+    <div class="projects-grid" id="proj-pg">
+      <div class="sk"><div class="skt"></div><div class="skb"><div class="skl"></div><div class="skl s"></div><div class="skl xs"></div></div></div>
+      <div class="sk"><div class="skt"></div><div class="skb"><div class="skl"></div><div class="skl s"></div><div class="skl xs"></div></div></div>
+      <div class="sk"><div class="skt"></div><div class="skb"><div class="skl"></div><div class="skl s"></div><div class="skl xs"></div></div></div>
+      <div class="sk"><div class="skt"></div><div class="skb"><div class="skl"></div><div class="skl s"></div><div class="skl xs"></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE: LEADERBOARD ══ -->
+<div class="page" id="page-leaderboard">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <h1>🏆 Leaderboard</h1>
+      <div class="gold-line"></div>
+      <p>Top student projects ranked by community likes. Submit your project and compete for #1!</p>
+    </div>
+  </div>
+  <div class="lb-section">
+    <div class="lb-meta">
+      <div class="lb-meta-card"><div class="lb-meta-n" id="lb-sp">—</div><div class="lb-meta-l">Total Projects</div></div>
+      <div class="lb-meta-card"><div class="lb-meta-n" id="lb-sl">—</div><div class="lb-meta-l">Total Likes</div></div>
+      <div class="lb-meta-card"><div class="lb-meta-n" id="lb-sv">—</div><div class="lb-meta-l">Total Views</div></div>
+    </div>
+    <div class="lb-divider"><h3>Top 3 Projects</h3><div class="lb-divider-line"></div></div>
+    <div class="podium" id="podium">
+      <div class="sk" style="height:130px;border-radius:8px;"></div>
+      <div class="sk" style="height:150px;border-radius:8px;"></div>
+      <div class="sk" style="height:130px;border-radius:8px;"></div>
+    </div>
+    <div class="lb-divider"><h3>Full Rankings</h3><div class="lb-divider-line"></div></div>
+    <div class="lb-table" id="lbt">
+      <div class="lb-head"><span>Rank</span><span>Project</span><span>Likes</span></div>
+      <div class="sk" style="height:52px;border-radius:0;border:none;border-bottom:1px solid var(--off);"></div>
+      <div class="sk" style="height:52px;border-radius:0;border:none;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE: SUBMIT ══ -->
+<div class="page" id="page-submit">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <h1>Submit Your Project</h1>
+      <div class="gold-line"></div>
+      <p>Fill the form to publish your project. It will be visible to everyone instantly.</p>
+    </div>
+  </div>
+  <div class="submit-wrapper">
+    <div>
+      <div class="form-card" id="formCard">
+        <h2>Project Details</h2>
+        <p class="form-sub">Fields marked <span style="color:var(--red)">*</span> are required. Your project goes live immediately after submission.</p>
+        <div class="form-grid">
+          <div class="fg"><label>Project Title <span class="req">*</span></label><input type="text" id="ft" placeholder="e.g., Smart Dustbin using Arduino UNO" maxlength="80"></div>
+          <div class="fg"><label>Your Full Name <span class="req">*</span></label><input type="text" id="fn" placeholder="e.g., Ritesh Kodape"></div>
+          <div class="fg"><label>Class / Division <span class="req">*</span></label><input type="text" id="fc" placeholder="e.g., Class 4 – Five Alive"></div>
+          <div class="fg"><label>Tech Stack <span class="req">*</span> <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:0.72rem;color:var(--muted)">(comma separated)</span></label><input type="text" id="fk" placeholder="e.g., Arduino, C++, HC-SR04"></div>
+          <div class="fg"><label>Category <span class="req">*</span></label>
+            <select id="fcat">
+              <option value="general">General / Other</option>
+              <option value="web">Web Development</option>
+              <option value="hardware">Hardware / IoT</option>
+              <option value="ai">AI / Machine Learning</option>
+              <option value="app">Mobile Application</option>
+            </select>
+          </div>
+          <div class="fg"><label>Image URL <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:0.72rem;color:var(--muted)">(optional)</span></label><input type="text" id="fi" placeholder="https://..."></div>
+          <div class="fg full">
+            <label>Description <span class="req">*</span></label>
+            <textarea id="fd" maxlength="600" oninput="document.getElementById('cc').textContent=this.value.length" placeholder="Describe what your project does, how it works, and the problem it solves..."></textarea>
+            <div class="char-count"><span id="cc">0</span> / 600 characters</div>
+          </div>
+        </div>
+        <div class="tips-box">
+          <h4>Tips for a Great Submission</h4>
+          <ul>
+            <li>Write a clear, descriptive title that explains the project purpose.</li>
+            <li>List all technologies and tools used in the tech stack field.</li>
+            <li>In the description, explain the problem your project solves.</li>
+            <li>Add an image URL to make your project stand out on the platform.</li>
+          </ul>
+        </div>
+        <button class="btn-p" id="sbtn" onclick="doSubmit()" style="width:100%;margin-top:1.5rem;padding:0.95rem;font-size:0.97rem">Submit Project →</button>
+      </div>
+      <div class="success-banner" id="successBanner">
+        <div class="success-icon">🎉</div>
+        <h3>Project Published!</h3>
+        <p>Your project is now live and visible to everyone on the platform. Share the link with your classmates!</p>
+        <div class="success-links">
+          <button class="btn-navy" onclick="showPage('projects')">Browse All Projects</button>
+          <button class="btn-navy" onclick="showPage('leaderboard')">View Leaderboard</button>
+          <button class="btn-outline-navy" onclick="submitAnother()">Submit Another</button>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar-card">
+      <h4>Platform Stats</h4>
+      <div class="sb-stat"><span class="label">Total Projects</span><span class="val" id="sub-sp">—</span></div>
+      <div class="sb-stat"><span class="label">Total Likes</span><span class="val" id="sub-sl">—</span></div>
+      <div class="sb-stat"><span class="label">Total Views</span><span class="val" id="sub-sv">—</span></div>
+      <div class="sb-stat"><span class="label">College</span><span class="val">JCOET</span></div>
+      <br>
+      <button class="btn-outline-navy" onclick="showPage('projects')" style="width:100%;text-align:center;padding:0.6rem">Browse Projects</button>
+      <br><br>
+      <button class="btn-outline-navy" onclick="showPage('leaderboard')" style="width:100%;text-align:center;padding:0.6rem">View Leaderboard</button>
+    </div>
+  </div>
+</div>
+
+<!-- FIREBASE -->
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getDatabase,ref,push,onValue,remove,runTransaction,set}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+const db=getDatabase(initializeApp({
+  apiKey:"AIzaSyBU_MOIoE9_SfVSOIgoQtSafMoyF_6kSaA",
+  authDomain:"five-alive-8009c.firebaseapp.com",
+  databaseURL:"https://five-alive-8009c-default-rtdb.firebaseio.com",
+  projectId:"five-alive-8009c",
+  storageBucket:"five-alive-8009c.firebasestorage.app",
+  messagingSenderId:"647071000985",
+  appId:"1:647071000985:web:2619912c87023e08cfcb08"
+}));
+const pr=ref(db,'projects');
+onValue(pr,function(snap){
+  var list=[];
+  if(snap.exists()){snap.forEach(function(c){list.push(Object.assign({id:c.key},c.val()));});}
+  list.reverse();
+  window.ALL=list;
+  window.PM={};
+  list.forEach(function(p){if(p.id)window.PM[p.id]=p;});
+  // Update all pages
+  renderCards(list,'home-pg',6);
+  renderCards(list,'proj-pg');
+  var sorted=list.slice().sort(function(a,b){return(b.likes||0)-(a.likes||0);});
+  renderPodium(sorted.slice(0,3));
+  renderTable(sorted);
+  // Stats
+  var tl=list.reduce(function(s,p){return s+(p.likes||0);},0);
+  var tv=list.reduce(function(s,p){return s+(p.views||0);},0);
+  animCount('sp',list.length);animCount('sl',tl);animCount('sv',tv);
+  ['lb-sp','sub-sp'].forEach(function(id){var e=document.getElementById(id);if(e)e.textContent=list.length;});
+  ['lb-sl','sub-sl'].forEach(function(id){var e=document.getElementById(id);if(e)e.textContent=tl;});
+  ['lb-sv','sub-sv'].forEach(function(id){var e=document.getElementById(id);if(e)e.textContent=tv;});
+  var rc=document.getElementById('res-count');
+  if(rc)rc.textContent=list.length+' project'+(list.length!==1?'s':'')+' found';
+});
+window.FB={
+  push:function(d){return push(pr,d);},
+  del:function(id){return remove(ref(db,'projects/'+id));},
+  like:function(id){return runTransaction(ref(db,'projects/'+id+'/likes'),function(v){return(v||0)+1;});},
+  view:function(id){return runTransaction(ref(db,'projects/'+id+'/views'),function(v){return(v||0)+1;});},
+  comment:function(id,d){return set(ref(db,'projects/'+id+'/comments/'+Date.now()),d);}
+};
+</script>
+
+<script>
+// PAGE NAV
+function showPage(name){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.nav-link').forEach(function(b){b.classList.remove('active');});
+  document.getElementById('page-'+name).classList.add('active');
+  var nb=document.getElementById('nav-'+name);if(nb)nb.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// COUNTER
+function animCount(id,target){
+  var el=document.getElementById(id);if(!el)return;
+  var c=0,step=Math.max(target/50,1);
+  var t=setInterval(function(){c=Math.min(c+step,target);el.textContent=Math.floor(c);if(c>=target)clearInterval(t);},16);
+}
+
+// RENDER CARDS
+function renderCards(list,gridId,limit){
+  var grid=document.getElementById(gridId);if(!grid)return;
+  grid.innerHTML='';
+  if(!list||!list.length){
+    var e=document.createElement('div');e.className='empty-state';
+    e.innerHTML='<p>🏛️</p><h3>No Projects Yet</h3><p>Be the first to submit your project!</p>';
+    grid.appendChild(e);return;
+  }
+  var show=limit?list.slice(0,limit):list;
+  show.forEach(function(p,i){
+    var isLiked=localStorage.getItem('lk_'+p.id)==='1';
+    var card=document.createElement('div');card.className='project-card';
+    card.dataset.tech=(p.tech||'').toLowerCase();
+    card.dataset.title=(p.title||'').toLowerCase();
+    card.dataset.cat=p.category||'general';
+    // thumb
+    var thumb=document.createElement('div');thumb.className='card-thumb';
+    if(p.image&&p.image.length>5){
+      var im=document.createElement('img');im.src=p.image;im.alt='';
+      im.onerror=function(){thumb.innerHTML='<div class="card-ph">🏛️</div>';};
+      thumb.appendChild(im);
+    }else{thumb.innerHTML='<div class="card-ph">🏛️</div>';}
+    var badge=document.createElement('span');badge.className='cat-badge';
+    badge.textContent={web:'Web',hardware:'Hardware',ai:'AI/ML',app:'App'}[p.category]||'General';
+    thumb.appendChild(badge);card.appendChild(thumb);
+    // body
+    var body=document.createElement('div');body.className='card-body';
+    var h3=document.createElement('h3');h3.textContent=p.title||'Untitled';body.appendChild(h3);
+    var td=document.createElement('div');td.className='card-tags';
+    (p.tech||'').split(',').slice(0,4).forEach(function(t){
+      if(t.trim()){var sp=document.createElement('span');sp.className='tag';sp.textContent=t.trim();td.appendChild(sp);}
+    });
+    body.appendChild(td);
+    var dd=document.createElement('p');dd.className='card-desc';dd.textContent=p.desc||'';body.appendChild(dd);
+    card.appendChild(body);
+    // footer
+    var foot=document.createElement('div');foot.className='card-footer';
+    var ini=(p.division||'JC').replace(/[^a-zA-Z\s]/g,' ').trim().split(/\s+/).filter(Boolean).map(function(w){return w[0];}).join('').toUpperCase().slice(0,2)||'JC';
+    var auth=document.createElement('div');auth.className='card-author';
+    var av=document.createElement('div');av.className='av';av.textContent=ini;
+    var sp2=document.createElement('span');sp2.textContent=p.division||'JCOET';
+    auth.appendChild(av);auth.appendChild(sp2);foot.appendChild(auth);
+    var acts=document.createElement('div');acts.className='card-actions';
+    var vb=document.createElement('span');vb.className='vbadge';vb.textContent='👁 '+(p.views||0);acts.appendChild(vb);
+    var lb=document.createElement('button');lb.className='like-btn'+(isLiked?' liked':'');
+    lb.innerHTML='<span>'+(isLiked?'❤️':'🤍')+'</span><span>'+(p.likes||0)+'</span>';
+    (function(pid,btn){btn.onclick=function(e){e.stopPropagation();doLike(pid,btn);};})(p.id,lb);
+    acts.appendChild(lb);
+    var vbtn=document.createElement('button');vbtn.className='view-btn';vbtn.textContent='View';
+    (function(pid){vbtn.onclick=function(e){e.stopPropagation();openProject(pid);};})(p.id);
+    acts.appendChild(vbtn);foot.appendChild(acts);card.appendChild(foot);
+    grid.appendChild(card);
+  });
+}
+
+// LEADERBOARD
+function renderPodium(top){
+  var pod=document.getElementById('podium');pod.innerHTML='';
+  if(!top.length){pod.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--muted)"><p style="font-size:2.5rem;opacity:.25;margin-bottom:.5rem">🏆</p><p>No projects yet!</p></div>';return;}
+  var order=[1,0,2],medals=['🥇','🥈','🥉'],cls=['first','second','third'];
+  order.forEach(function(i){
+    if(!top[i]){pod.appendChild(document.createElement('div'));return;}
+    var p=top[i],card=document.createElement('div');card.className='pod-card '+cls[i];
+    card.innerHTML='<span class="pod-medal">'+medals[i]+'</span><div class="pod-title">'+(p.title||'Untitled')+'</div><div class="pod-student">'+(p.student||'?')+' · '+(p.division||'')+'</div><div class="pod-likes">❤️ '+(p.likes||0)+'</div>';
+    (function(pid){card.onclick=function(){openProject(pid);};})(p.id);
+    pod.appendChild(card);
+  });
+}
+function renderTable(list){
+  var tbl=document.getElementById('lbt');
+  tbl.innerHTML='<div class="lb-head"><span>Rank</span><span>Project</span><span>Likes</span></div>';
+  if(!list.length){var e=document.createElement('div');e.style.cssText='text-align:center;padding:2.5rem;color:var(--muted)';e.textContent='No projects yet.';tbl.appendChild(e);return;}
+  var rc=['g','s','b'];
+  list.forEach(function(p,i){
+    var row=document.createElement('div');row.className='lb-row'+(i<3?' top3':'');
+    var rk=document.createElement('div');rk.className='lb-rank '+(rc[i]||'');rk.textContent=i<3?['🥇','🥈','🥉'][i]:'#'+(i+1);
+    var inf=document.createElement('div');inf.className='lb-info';
+    inf.innerHTML='<h4>'+(p.title||'Untitled')+'</h4><p>'+(p.student||'?')+' · '+(p.division||'JCOET')+'</p>';
+    var lk=document.createElement('div');lk.className='lb-likes';lk.textContent='❤️ '+(p.likes||0);
+    row.appendChild(rk);row.appendChild(inf);row.appendChild(lk);
+    (function(pid){row.onclick=function(){openProject(pid);};})(p.id);
+    tbl.appendChild(row);
+  });
+}
+
+// LIKE
+function doLike(id,btn){
+  var k='lk_'+id;if(localStorage.getItem(k)==='1')return;
+  localStorage.setItem(k,'1');btn.classList.add('liked');
+  var sp=btn.querySelectorAll('span');
+  if(sp[0])sp[0].textContent='❤️';
+  if(sp[1])sp[1].textContent=parseInt(sp[1].textContent||0)+1;
+  if(window.FB)window.FB.like(id);
+}
+
+// PROJECT MODAL
+function openProject(id){
+  var p=window.PM&&window.PM[id];if(!p)return;
+  if(window.FB)window.FB.view(id);
+  var tg=(p.tech||'').split(',').map(function(t){return t.trim()?'<span class="tag">'+t.trim()+'</span>':'';}).join('');
+  var dt=p.timestamp?new Date(p.timestamp).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}):'Unknown';
+  var cmts=p.comments?Object.values(p.comments):[];
+  var ch=cmts.length?cmts.map(function(x){return '<div class="cmt-item"><div class="cmt-name">'+x.name+'</div><div class="cmt-txt">'+x.text+'</div><div class="cmt-time">'+new Date(x.time).toLocaleDateString('en-IN')+'</div></div>';}).join(''):'<div class="no-cmts">No comments yet — be the first!</div>';
+  var th=p.image&&p.image.length>5?'<img class="modal-img" src="'+p.image+'" alt="" onerror="this.outerHTML=\'<div class=modal-img-ph>🏛️</div>\'">'
+    :'<div class="modal-img-ph">🏛️</div>';
+  document.getElementById('pmc').innerHTML=th+'<div class="modal-body"><h2 class="modal-title">'+(p.title||'Untitled')+'</h2><div class="modal-tags">'+tg+'</div><p class="modal-desc">'+(p.desc||'No description.')+'</p><div class="modal-meta"><div class="meta-box"><div class="meta-lbl">Student</div><div class="meta-val">'+(p.student||'?')+'</div></div><div class="meta-box"><div class="meta-lbl">Class</div><div class="meta-val">'+(p.division||'JCOET')+'</div></div><div class="meta-box"><div class="meta-lbl">Likes</div><div class="meta-val">'+(p.likes||0)+'</div></div><div class="meta-box"><div class="meta-lbl">Submitted</div><div class="meta-val">'+dt+'</div></div></div><div class="cmts-section"><div class="cmts-title">Comments ('+cmts.length+')</div><div class="cmt-row"><input class="cmt-inp" id="cn" placeholder="Your name..."><input class="cmt-inp" id="ct" placeholder="Write a comment..." style="flex:2"><button class="cmt-send" onclick="postCmt(\''+id+'\')">Post</button></div><div>'+ch+'</div></div></div>';
+  document.getElementById('pmo').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function postCmt(pid){
+  var n=(document.getElementById('cn').value||'').trim();
+  var t=(document.getElementById('ct').value||'').trim();
+  if(!n||!t){alert('Please fill in name and comment!');return;}
+  if(window.FB)window.FB.comment(pid,{name:n,text:t,time:Date.now()}).then(function(){document.getElementById('cn').value='';document.getElementById('ct').value='';toast('Comment posted!');});
+}
+function closePmo(e){if(e.target===document.getElementById('pmo'))closePmoDirect();}
+function closePmoDirect(){document.getElementById('pmo').classList.remove('open');document.body.style.overflow='';}
+
+// SUBMIT
+function doSubmit(){
+  var title=(document.getElementById('ft').value||'').trim();
+  var name=(document.getElementById('fn').value||'').trim();
+  var cls=(document.getElementById('fc').value||'').trim();
+  var tech=(document.getElementById('fk').value||'').trim();
+  var cat=document.getElementById('fcat').value;
+  var img=(document.getElementById('fi').value||'').trim();
+  var desc=(document.getElementById('fd').value||'').trim();
+  if(!title||!name||!cls||!tech||!desc){toast('Please fill in all required fields.');return;}
+  var btn=document.getElementById('sbtn');
+  btn.disabled=true;btn.textContent='Publishing...';
+  if(!window.FB){toast('Firebase loading, please try again.');btn.disabled=false;btn.textContent='Submit Project →';return;}
+  window.FB.push({title:title,student:name,college:'Jagadamba College of Engineering & Technology, Yavatmal',division:cls,tech:tech,category:cat,desc:desc,image:img,likes:0,views:0,timestamp:Date.now()})
+  .then(function(){
+    confetti();
+    document.getElementById('formCard').style.display='none';
+    document.getElementById('successBanner').classList.add('show');
+    btn.disabled=false;btn.textContent='Submit Project →';
+  })
+  .catch(function(e){toast('Error: '+e.message);btn.disabled=false;btn.textContent='Submit Project →';});
+}
+function submitAnother(){
+  ['ft','fn','fc','fk','fi','fd'].forEach(function(id){document.getElementById(id).value='';});
+  document.getElementById('cc').textContent='0';
+  document.getElementById('fcat').selectedIndex=0;
+  document.getElementById('formCard').style.display='block';
+  document.getElementById('successBanner').classList.remove('show');
+}
+
+// FILTER & SEARCH
+var kw={web:['html','css','js','javascript','react','node','php','vue','flask'],hardware:['arduino','sensor','iot','raspberry','servo','esp','motor'],ai:['ai','ml','python','tensorflow','opencv'],app:['android','flutter','kotlin','swift','app']};
+function doFilter(type,btn){
+  document.querySelectorAll('.pill').forEach(function(b){b.classList.remove('on');});btn.classList.add('on');
+  document.querySelectorAll('#proj-pg .project-card').forEach(function(c){
+    if(type==='all'){c.style.display='';return;}
+    var t=c.dataset.tech||'',cat=c.dataset.cat||'';
+    c.style.display=(kw[type]||[]).some(function(k){return t.includes(k);})||cat===type?'':'none';
+  });
+  var vis=document.querySelectorAll('#proj-pg .project-card:not([style*="none"])').length;
+  var rc=document.getElementById('res-count');if(rc)rc.textContent=vis+' project'+(vis!==1?'s':'')+' found';
+}
+function doSearch(q){
+  var qr=q.toLowerCase();
+  document.querySelectorAll('#proj-pg .project-card').forEach(function(c){
+    c.style.display=(c.dataset.title||'').includes(qr)||(c.dataset.tech||'').includes(qr)?'':'none';
+  });
+  var vis=document.querySelectorAll('#proj-pg .project-card:not([style*="none"])').length;
+  var rc=document.getElementById('res-count');if(rc)rc.textContent=vis+' project'+(vis!==1?'s':'')+' found';
+}
+
+// ADMIN
+var AP='fivealive2025';
+function openAdmin(){document.getElementById('amo').classList.add('open');document.body.style.overflow='hidden';}
+function closeAmo(e){if(e.target===document.getElementById('amo'))closeAmoDirect();}
+function closeAmoDirect(){document.getElementById('amo').classList.remove('open');document.body.style.overflow='';}
+function checkAdmin(){
+  if((document.getElementById('ap').value||'')==AP){renderAdmin();}
+  else{document.getElementById('ae').textContent='Incorrect password.';document.getElementById('ap').value='';}
+}
+function renderAdmin(){
+  var list=window.ALL||[];
+  var tl=list.reduce(function(s,p){return s+(p.likes||0);},0);
+  var tv=list.reduce(function(s,p){return s+(p.views||0);},0);
+  var rows=list.length?list.map(function(p){return '<div class="admin-item"><div><h4>'+(p.title||'?')+'</h4><p>'+(p.student||'?')+' · '+(p.division||'?')+' · ❤️'+(p.likes||0)+' · 👁 '+(p.views||0)+'</p></div><button class="del-btn" onclick="delProject(\''+p.id+'\')">Delete</button></div>';}).join(''):'<p style="text-align:center;color:var(--muted);padding:1rem">No projects found.</p>';
+  document.getElementById('amc').innerHTML='<div class="admin-inner"><h2>⚙ Administration Panel</h2><div class="admin-stats"><div class="admin-stat"><div class="admin-stat-n">'+list.length+'</div><div class="admin-stat-l">Projects</div></div><div class="admin-stat"><div class="admin-stat-n">'+tl+'</div><div class="admin-stat-l">Total Likes</div></div><div class="admin-stat"><div class="admin-stat-n">'+tv+'</div><div class="admin-stat-l">Total Views</div></div></div>'+rows+'</div>';
+}
+function delProject(id){
+  if(!confirm('Delete this project? This cannot be undone.'))return;
+  if(window.FB)window.FB.del(id).then(function(){toast('Project deleted.');renderAdmin();});
+}
+
+// TOAST
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},3500);}
+
+// CONFETTI
+function confetti(){
+  var cs=['#c9a84c','#0c1f3f','#1e3d73','#e8c96d','#f5e0a0','#ffffff'];
+  for(var i=0;i<90;i++){(function(){
+    var el=document.createElement('div');el.className='cf';
+    var s=Math.random()*9+5,dur=Math.random()*2+2;
+    el.style.cssText='left:'+Math.random()*100+'vw;width:'+s+'px;height:'+(s*.6)+'px;background:'+cs[Math.floor(Math.random()*cs.length)]+';animation-duration:'+dur+'s;animation-delay:'+(Math.random()*.7)+'s;opacity:'+(Math.random()*.7+.2)+';border-radius:'+(Math.random()>.5?'50%':'2px')+';';
+    document.body.appendChild(el);setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},(dur+1)*1000);
+  })();}
+}
+
+// KEYBOARD
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){
+    closePmoDirect();closeAmoDirect();
+  }
+});
+</script>
+</body>
+</html>
